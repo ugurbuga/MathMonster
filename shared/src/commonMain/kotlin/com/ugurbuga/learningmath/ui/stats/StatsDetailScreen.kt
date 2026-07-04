@@ -25,6 +25,8 @@ import com.ugurbuga.learningmath.util.getDayOfWeekName
 import com.ugurbuga.learningmath.util.getMonthName
 import com.ugurbuga.learningmath.shared.generated.resources.*
 import org.jetbrains.compose.resources.stringResource
+import androidx.compose.ui.tooling.preview.Preview
+import com.ugurbuga.learningmath.ui.theme.LearningMathTheme
 import kotlinx.datetime.*
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -186,6 +188,36 @@ fun CalendarRow(
                     color = if (isSelected) Color.White else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
                 )
             }
+        }
+    }
+}
+
+@Preview
+@Composable
+fun StatsDetailScreenPreview() {
+    val mockStats = mapOf(
+        getCurrentDate().toString() to mapOf(
+            Operation.ADDITION to 12,
+            Operation.SUBTRACTION to 8,
+            Operation.MULTIPLICATION to 5,
+            Operation.DIVISION to 3
+        )
+    )
+    LearningMathTheme {
+        StatsDetailScreen(
+            stats = mockStats,
+            onBack = {}
+        )
+    }
+}
+
+@Preview
+@Composable
+fun StatItemPreview() {
+    LearningMathTheme {
+        Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            StatItem(operation = Operation.ADDITION, count = 15)
+            StatItem(operation = Operation.SUBTRACTION, count = 7)
         }
     }
 }
