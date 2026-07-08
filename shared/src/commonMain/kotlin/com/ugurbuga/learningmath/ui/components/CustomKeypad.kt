@@ -21,6 +21,8 @@ import androidx.compose.ui.unit.sp
 
 import com.ugurbuga.learningmath.shared.generated.resources.*
 import org.jetbrains.compose.resources.stringResource
+import androidx.compose.ui.tooling.preview.Preview
+import com.ugurbuga.learningmath.ui.theme.LearningMathTheme
 
 import com.ugurbuga.learningmath.ui.theme.ColorCorrect
 import com.ugurbuga.learningmath.ui.theme.ColorWrong
@@ -98,3 +100,18 @@ fun KeypadButton(text: String, modifier: Modifier = Modifier, onClick: () -> Uni
         }
     }
 }
+
+@Preview
+@Composable
+fun CustomKeypadPreview() {
+    LearningMathTheme {
+        Box(modifier = Modifier.padding(16.dp)) {
+            CustomKeypad(
+                onNumberClick = {},
+                onDeleteClick = {},
+                onTickClick = {}
+            )
+        }
+    }
+}
+
