@@ -21,6 +21,8 @@ import com.ugurbuga.learningmath.model.Operation
 import com.ugurbuga.learningmath.util.getCurrentDate
 import com.ugurbuga.learningmath.shared.generated.resources.*
 import org.jetbrains.compose.resources.stringResource
+import androidx.compose.ui.tooling.preview.Preview
+import com.ugurbuga.learningmath.ui.theme.LearningMathTheme
 
 @Composable
 fun StatsDashboard(
@@ -96,3 +98,25 @@ fun StatsDashboard(
         }
     }
 }
+
+@Preview
+@Composable
+fun StatsDashboardPreview() {
+    val mockStats = mapOf(
+        getCurrentDate().toString() to mapOf(
+            Operation.ADDITION to 12,
+            Operation.SUBTRACTION to 5,
+            Operation.MULTIPLICATION to 8,
+            Operation.DIVISION to 2
+        )
+    )
+    LearningMathTheme {
+        Box(modifier = Modifier.padding(16.dp)) {
+            StatsDashboard(
+                stats = mockStats,
+                onDetailClick = {}
+            )
+        }
+    }
+}
+
