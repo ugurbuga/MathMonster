@@ -163,6 +163,34 @@ private fun LogoSymbol(operation: Operation, modifier: Modifier = Modifier) {
 
 @Preview
 @Composable
+fun OperationCardPreview() {
+    LearningMathTheme {
+        Row(
+            modifier = Modifier.padding(16.dp),
+            horizontalArrangement = Arrangement.spacedBy(16.dp)
+        ) {
+            Box(modifier = Modifier.weight(1f)) {
+                OperationCard(operation = Operation.ADDITION, onClick = {})
+            }
+            Box(modifier = Modifier.weight(1f)) {
+                OperationCard(operation = Operation.MULTIPLICATION, onClick = {})
+            }
+        }
+    }
+}
+
+@Preview
+@Composable
+fun LearningMathLogoPreview() {
+    LearningMathTheme {
+        Box(modifier = Modifier.padding(16.dp), contentAlignment = Alignment.Center) {
+            LearningMathLogo()
+        }
+    }
+}
+
+@Preview
+@Composable
 fun SelectionScreenPreview() {
     LearningMathTheme {
         SelectionScreen({}, {}, emptyMap())
