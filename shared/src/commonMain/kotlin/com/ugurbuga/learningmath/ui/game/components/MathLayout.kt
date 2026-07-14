@@ -23,6 +23,7 @@ import com.ugurbuga.learningmath.model.Operation
 import com.ugurbuga.learningmath.shared.generated.resources.*
 import com.ugurbuga.learningmath.ui.theme.*
 import org.jetbrains.compose.resources.stringResource
+import androidx.compose.ui.tooling.preview.Preview
 
 @Composable
 fun MathOperationLayout(
@@ -237,3 +238,74 @@ fun AnswerInputArea(
         }
     }
 }
+
+@Preview
+@Composable
+fun MathOperationLayoutAdditionPreview() {
+    LearningMathTheme {
+        Box(modifier = Modifier.padding(16.dp)) {
+            MathOperationLayout(
+                operation = Operation.ADDITION,
+                num1 = 45,
+                num2 = 27,
+                userInput = "27",
+                isCorrect = null,
+                displayLength = 2,
+                answerLength = 2,
+                activeColumnIndex = 1,
+                carries = mapOf(1 to 1),
+                borrows = emptyMap(),
+                num1Overrides = emptyMap(),
+                inputMode = InputMode.STEP_BY_STEP
+            )
+        }
+    }
+}
+
+@Preview
+@Composable
+fun MathOperationLayoutSubtractionPreview() {
+    LearningMathTheme {
+        Box(modifier = Modifier.padding(16.dp)) {
+            MathOperationLayout(
+                operation = Operation.SUBTRACTION,
+                num1 = 52,
+                num2 = 18,
+                userInput = "4",
+                isCorrect = null,
+                displayLength = 2,
+                answerLength = 2,
+                activeColumnIndex = 0,
+                carries = emptyMap(),
+                borrows = mapOf(1 to true),
+                num1Overrides = mapOf(0 to "12", 1 to "4"),
+                inputMode = InputMode.STEP_BY_STEP
+            )
+        }
+    }
+}
+
+@Preview
+@Composable
+fun MathOperationLayoutMultiplicationPreview() {
+    LearningMathTheme {
+        Box(modifier = Modifier.padding(16.dp)) {
+            MathOperationLayout(
+                operation = Operation.MULTIPLICATION,
+                num1 = 12,
+                num2 = 4,
+                userInput = "48",
+                isCorrect = true,
+                displayLength = 2,
+                answerLength = 2,
+                activeColumnIndex = -1,
+                carries = emptyMap(),
+                borrows = emptyMap(),
+                num1Overrides = emptyMap(),
+                inputMode = InputMode.DIRECT,
+                isFinished = true
+            )
+        }
+    }
+}
+
